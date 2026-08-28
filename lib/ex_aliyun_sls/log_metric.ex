@@ -16,6 +16,9 @@ defmodule ExAliyunSls.LogMetric do
     }
   end
 
-  def format_labels(labels),
-    do: labels |> Enum.map(fn {k, v} -> "#{k}#$##{v}" end) |> Enum.join("|")
+  def format_labels(labels) do
+    labels
+    |> Enum.sort_by(fn {key, _value} -> to_string(key) end)
+    |> Enum.map_join("|", fn {key, value} -> "#{key}#$##{value}" end)
+  end
 end
